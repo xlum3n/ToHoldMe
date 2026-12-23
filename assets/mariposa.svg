@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="256" height="256" viewBox="-40 -3 650 650">
+  <defs>
+    <linearGradient id="champagne" x1="0" y1="0" x2="0.25" y2="1">
+      <stop stop-color="#ffe9bd"/>
+      <stop offset=".46" stop-color="#edb177"/>
+      <stop offset=".72" stop-color="#ffdfad"/>
+      <stop offset="1" stop-color="#da946c"/>
+    </linearGradient>
+    <path id="superior" d="M278 200 C234 111 144 53 52 28 L31 55 C92 94 54 165 115 190 C166 216 220 211 278 200 Z"/>
+    <path id="inferior" d="M276 206 C198 212 119 222 128 281 C132 316 159 339 196 336 C251 332 268 273 276 206 Z"/>
+    <g id="ala" stroke-linecap="round" stroke-linejoin="round">
+      <g fill="#29182b" fill-opacity=".28" stroke="#291829" stroke-width="33">
+        <use xlink:href="#superior"/><use xlink:href="#inferior"/>
+      </g>
+      <g stroke="url(#champagne)" fill="none" stroke-width="18">
+        <use xlink:href="#superior"/><use xlink:href="#inferior"/>
+      </g>
+      <path fill="url(#champagne)" d="M32 55 L52 22 Q88 29 123 46 C77 78 104 176 167 204 L106 194 C58 167 83 90 32 55 Z"/>
+      <path d="M278 196 C164 122 137 185 97 83 M271 216 Q209 284 136 258 M273 218 Q224 263 217 330" stroke="#face99" fill="none" stroke-width="7"/>
+      <path fill="url(#champagne)" d="M135 293 Q142 345 215 343 L237 318 C199 302 172 332 135 293 Z"/>
+      <g fill="#382438">
+        <path d="M45 48 L55 34 L69 41 L58 56 Z"/>
+        <circle cx="80" cy="62" r="9"/>
+        <circle cx="88" cy="91" r="8"/>
+        <circle cx="94" cy="125" r="8"/>
+        <circle cx="109" cy="161" r="10"/>
+      </g>
+      <path d="M278 165 Q265 116 219 85" stroke="#291829" stroke-width="16" fill="none"/>
+      <path d="M278 165 Q265 116 219 85" stroke="#f8cf99" stroke-width="9" fill="none"/>
+    </g>
+  </defs>
+  <use xlink:href="#ala"/>
+  <use xlink:href="#ala" transform="translate(570 0) scale(-1 1)"/>
+  <path stroke="#291829" stroke-width="10" stroke-linejoin="round" fill="url(#champagne)" d="M285 138 C264 138 258 152 265 173 Q245 203 262 232 Q277 304 276 379 L276 430 C276 478 264 493 226 505 C270 515 276 532 279 566 L285 627 L291 566 C294 532 300 515 344 505 C306 493 294 478 294 430 L294 379 Q293 304 308 232 Q325 203 305 173 C312 152 306 138 285 138 Z"/>
+  <path fill="#fff2ce" d="M285 457 Q286 501 315 505 Q286 510 285 552 Q284 510 255 505 Q284 501 285 457Z"/>
+</svg>
