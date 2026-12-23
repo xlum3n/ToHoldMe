@@ -1,0 +1,232 @@
+/* La ilustración se mantiene fija al lado del texto. En tamaños pequeños
+   pasa a ser la cabecera y deja libre todo el ancho para la lectura. */
+html:has(#reader[open]), body:has(#reader[open]) {overflow:hidden}
+#reader {
+  --rd-paper:#131c29;
+  --rd-glow:#77697919;
+  --rd-ink:#ebe3d8;
+  --rd-gold:#e4c497;
+  --rd-line:#d7bc953d;
+  --rd-portrait:clamp(310px,39vw,800px);
+  --rd-title:'Cormorant Garamond',Georgia,serif;
+  --rd-body:'Literata',Georgia,serif;
+  color-scheme:dark;
+  margin:0;
+  padding:0;
+  position:fixed;
+  inset:0;
+  width:100%;
+  max-width:none;
+  height:100%;
+  height:100dvh;
+  max-height:none;
+  overflow:hidden;
+  overscroll-behavior:contain;
+  border:0;
+  background:var(--rd-paper);
+  color:var(--rd-ink);
+  font:500 1rem/1.4 var(--rd-title);
+}
+#reader[open] {display:flex;flex-direction:column}
+#reader.rd-light {
+  color-scheme:light;
+  --rd-paper:#f2ebdc;
+  --rd-glow:#bc8a5324;
+  --rd-ink:#35291f;
+  --rd-gold:#834c2a;
+  --rd-line:#97674055;
+}
+#reader * {box-sizing:border-box}
+#reader button {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:44px;
+  min-height:44px;
+  padding:0;
+  color:inherit;
+  background:transparent;
+  font:600 1.26rem/1 var(--rd-title);
+  cursor:pointer;
+  border:none;
+  transition:color .2s;
+}
+#reader button:hover {color:var(--rd-gold)}
+#reader button:focus-visible {outline:2px solid var(--rd-gold);outline-offset:-3px}
+#reader button:disabled {opacity:.38;cursor:default}
+#reader .rd-bar {
+  position:relative;
+  display:flex;
+  flex:none;
+  align-items:center;
+  gap:clamp(0px,.35vw,7px);
+  min-height:clamp(56px,8vh,72px);
+  padding:calc(env(safe-area-inset-top) + 6px) max(3vw,env(safe-area-inset-right)) 6px max(3vw,env(safe-area-inset-left));
+  border-bottom:1px solid var(--rd-line);
+  background:var(--rd-paper);
+  z-index:1;
+}
+#reader .rd-name {
+  display:flex;
+  align-items:center;
+  gap:.55em;
+  margin-right:auto;
+  font-size:1.55rem;
+  white-space:nowrap;
+}
+#reader.rd-light .rd-name img, #reader.rd-light .rd-end img {filter:sepia(.6) brightness(.54)}
+#reader .rd-percent {
+  color:var(--rd-gold);
+  margin-right:.9em;
+  font:400 .8rem var(--rd-body);
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+}
+#reader .rd-bar svg {
+  width:20px;
+  height:20px;
+  fill:none;
+  stroke:currentColor;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width:1.6;
+}
+#reader .rd-bar [data-action="close"] {margin-left:clamp(0px,.9vw,18px)}
+#reader .rd-bar .rd-moon, #reader.rd-light .rd-bar .rd-sun {display:none}
+#reader.rd-light .rd-bar .rd-moon {display:block}
+#reader .rd-meter {
+  position:absolute;
+  inset:auto 0 -1px;
+  height:2px;
+  background:var(--rd-gold);
+  transform-origin:left;
+  transform:scaleX(0);
+}
+#reader .rd-pages {
+  position:relative;
+  flex:1;
+  display:grid;
+  grid-template-columns:var(--rd-portrait) minmax(0,1fr);
+  min-height:0;
+  overflow-y:auto;
+  overflow-x:hidden;
+  overflow-anchor:none;
+  overscroll-behavior:contain;
+  scrollbar-color:var(--rd-line) transparent;
+  outline:0;
+  background:radial-gradient(ellipse 36% 92% at 78% 3%,var(--rd-glow),transparent),var(--rd-paper);
+}
+#reader .rd-art {
+  position:sticky;
+  align-self:start;
+  top:0;
+  height:100%;
+  height:calc(100dvh - clamp(56px,8vh,72px) - env(safe-area-inset-top));
+  pointer-events:none;
+  background:
+    linear-gradient(90deg,transparent 66%,var(--rd-paper)),
+    linear-gradient(0deg,var(--rd-paper),transparent 43%),
+    url('assets/bosque.webp') 47% 24% / cover no-repeat;
+}
+#reader .rd-art::after {
+  content:'';
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(circle at 18% 46%,#fff5d8 0 1px,#f3c58937 2px,transparent 7px),
+    radial-gradient(circle at 82% 25%,#fff5d8 0 1px,#f3c58937 2px,transparent 6px),
+    radial-gradient(circle at 70% 70%,#fff5d8 0 1px,#f3c58937 2px,transparent 6px),
+    radial-gradient(circle at 37% 83%,#f8d2a2 0 1px,#f3c58937 2px,transparent 9px);
+}
+#reader .rd-paper {padding:0 clamp(28px,5vw,92px) 0 clamp(16px,3vw,64px)}
+#reader .rd-article {
+  margin:0 auto;
+  padding:clamp(42px,7.2vh,88px) 0 max(10vh,env(safe-area-inset-bottom));
+  width:100%;
+  max-width:43rem;
+}
+#reader .rd-chapter {text-align:center;margin:0 0 clamp(30px,5vh,60px)}
+#reader .rd-act {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:1em;
+  color:var(--rd-gold);
+  font:400 .81rem/1.45 var(--rd-body);
+  letter-spacing:.24em;
+  text-transform:uppercase;
+}
+#reader .rd-act::before, #reader .rd-act::after {
+  content:'';
+  width:clamp(40px,6vw,104px);
+  height:1px;
+  background:linear-gradient(to right,transparent,var(--rd-gold));
+}
+#reader .rd-act::after {transform:rotate(180deg)}
+#reader #rd-title {
+  margin:.18em 0 .14em;
+  color:var(--rd-ink);
+  font:500 clamp(3rem,5vw,5.5rem)/1.05 var(--rd-title);
+  letter-spacing:-.024em;
+}
+#reader .rd-byline {font:500 1.2rem/1.3 var(--rd-title);letter-spacing:.09em;color:var(--rd-gold)}
+#reader .rd-story {font:400 var(--rd-size,1.1875rem)/1.86 var(--rd-body);overflow-wrap:anywhere}
+#reader .rd-story p {
+  font:inherit;
+  color:inherit;
+  margin:0 0 1em;
+  white-space:pre-line;
+  text-wrap:pretty;
+}
+#reader .rd-story p:first-child::first-letter {
+  float:left;
+  margin:.105em .11em 0 0;
+  color:var(--rd-gold);
+  font:500 4em/.84 var(--rd-title);
+}
+#reader .rd-story p.rd-verse {
+  color:var(--rd-gold);
+  font-size:.95em;
+  padding-left:1.25em;
+  border-left:1px solid var(--rd-line);
+  margin-left:.35em;
+}
+#reader .rd-story p.rd-verse:has(+ .rd-verse) {margin-bottom:0}
+#reader .rd-end {margin:3em auto 0;text-align:center}
+#reader .rd-end img {display:block;margin:0 auto 14px}
+#reader .rd-end .rd-act {margin-bottom:1.5em}
+#reader .rd-end button {
+  margin:0 .6em;
+  font-size:1.18rem;
+  text-decoration:underline;
+  text-decoration-color:var(--rd-line);
+  text-underline-offset:6px;
+}
+@media(max-width:890px), (max-aspect-ratio:4/5) {
+  #reader .rd-pages {display:block}
+  #reader .rd-art {
+    position:relative;
+    height:clamp(220px,43svh,415px);
+    background:
+      linear-gradient(0deg,var(--rd-paper) 2%,transparent 52%),
+      url('assets/bosque.webp') 50% 24% / cover no-repeat;
+  }
+  #reader .rd-paper {
+    position:relative;
+    padding:0 max(6vw,env(safe-area-inset-right)) 0 max(6vw,env(safe-area-inset-left));
+  }
+  #reader .rd-article {padding-top:0}
+  #reader .rd-chapter {margin-top:-12px}
+  #reader .rd-story {line-height:1.78}
+}
+@media(max-width:495px) {
+  #reader .rd-name {font-size:1.21rem}
+  #reader .rd-name img {display:none}
+  #reader .rd-bar {gap:0;padding-inline:max(11px,env(safe-area-inset-left)) max(6px,env(safe-area-inset-right))}
+  #reader .rd-bar [data-action="close"] {margin:0}
+  #reader .rd-percent {margin-right:.45em;font-size:.72rem}
+}
+@media(max-width:365px) {
+  #reader .rd-name img {display:block}
+  #reader .rd-name span {display:none}
+}

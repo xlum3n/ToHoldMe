@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow, noimageindex">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#0d1521">
+  <meta name="description" content="To Hold Me, una novela y un videojuego de Lumen. Descubre el Acto I y descarga la demo para Windows o Android.">
+  <title>To Hold Me — Novela y videojuego de Lumen</title>
+  <link rel="icon" type="image/svg+xml" href="assets/mariposa.svg">
+  <link rel="preload" href="assets/portada.png" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="reader.css">
+  <script defer src="acto.js"></script>
+  <script defer src="reader.js"></script>
+  <script defer src="app.js"></script>
+  <script defer src="catalogo.js"></script>
+  <script defer src="descarga.js"></script>
+</head>
+<body>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 4.5v15Q8 18 12 21q4-3 10-1.5v-15Q16 3 12 6v15M5 8q2-.3 4 .5M15 8.5q2-.8 4-.5"/></symbol>
+<symbol id="gamepad" viewBox="0 0 24 24"><path d="M8 6C5 5 3 7 2 12S1 19 3 19c2 0 4-4 5-4h8c1 0 3 4 5 4s2-2 1-7-3-7-6-6c-3 .6-5 .6-8 0ZM6 10.5h4M8 8.5v4m7-1h.2M18 9h.2"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+<symbol id="menu" viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="m8 4 8 8-8 8"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+<symbol id="windows" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M2 4 10 3v8H2zm9.5-1.2L22 1.4V11H11.5zM2 12.6h8V21l-8-1zm9.5 0H22v10l-10.5-1.4z"/></symbol>
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M3 15v5q0 1 1 1h16q1 0 1-1v-5"/></symbol>
+<symbol id="android" viewBox="0 0 24 24"><path d="m6.4 7.5-2-3.4m13.2 3.4 2-3.4M2 17a10 10 0 0 1 20 0Z"/><circle cx="7.5" cy="13" r=".6"/><circle cx="16.5" cy="13" r=".6"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 15v2"/></symbol>
+<symbol id="eye" viewBox="0 0 24 24"><path d="M1 12Q12-3 23 12 12 27 1 12Z"/><circle cx="12" cy="12" r="3.5"/></symbol>
+<symbol id="up" viewBox="0 0 24 24"><path d="M5 11l7-7 7 7M12 4v17"/></symbol>
+</svg>
+<a class="skip" href="#novela">Ir a la novela</a>
+<header id="topbar">
+  <a class="brand" href="#inicio" aria-label="To Hold Me, inicio"><img src="assets/mariposa.svg" alt="">To Hold Me</a>
+  <nav id="links" aria-label="Principal">
+    <a href="#inicio" aria-current="location">Inicio</a>
+    <a href="#novela">Novela</a>
+    <a href="#videojuego">Videojuego</a>
+    <a href="#galeria">Galería</a>
+  </nav>
+  <div class="header-tools">
+    <button class="get" data-download aria-label="Descargar demo" aria-haspopup="dialog"><svg><use href="#download"/></svg><span>Descargar demo</span></button>
+    <button class="mobile-toggle icon" aria-expanded="false" aria-controls="links" aria-label="Menú"><svg><use href="#menu"/></svg></button>
+  </div>
+</header>
+<main>
+  <section class="hero" id="inicio" aria-labelledby="name">
+    <div class="scenes">
+      <img class="scene current" alt="Hazel alza la mirada hacia el cuervo en el acantilado." src="assets/portada.png" fetchpriority="high">
+      <img class="scene leaves" alt="Hazel duerme sobre un lecho de hojas al pie de los pinos." aria-hidden="true" src="assets/sueno.webp" fetchpriority="low">
+      <img class="scene raven" alt="Un cuervo vigila desde un tocón con las montañas al fondo." aria-hidden="true" src="assets/cuervo.webp" fetchpriority="low">
+    </div>
+    <div class="mist"></div>
+    <div class="hero-copy">
+      <div class="embers" aria-hidden="true"></div>
+      <h1 id="name"><img width="459" height="223" src="assets/titulo.svg" alt="To Hold Me"></h1>
+      <p>Cinco cadenas. Una llave sin cerradura.<br>Y un cuervo que recuerda lo que Hazel olvidó.</p>
+      <div class="actions">
+        <a class="btn primary" data-read href="#leer-1" aria-haspopup="dialog"><svg><use href="#book"/></svg><span>Leer la novela</span></a>
+        <a class="btn" href="#videojuego"><svg><use href="#gamepad"/></svg>Explorar el juego</a>
+      </div>
+    </div>
+    <a href="#novela" class="discover" aria-label="Descubrir la novela"><i></i><svg viewBox="0 0 32 32"><path d="m3 12 13 10 13-10"/><path d="m12 10 4-6 4 6-4 5z" fill="currentColor" stroke="none"/></svg><i></i></a>
+    <div class="thumbs" role="group" aria-label="Ilustración de la portada">
+      <button aria-pressed="true" aria-label="El despertar"><img src="assets/portada.png" alt=""></button>
+      <button aria-pressed="false" aria-label="Entre la hojarasca"><img src="assets/sueno.webp" alt=""></button>
+      <button aria-pressed="false" aria-label="El vigía"><img src="assets/cuervo.webp" alt=""></button>
+    </div>
+  </section>
+  <section id="novela" class="block" aria-labelledby="novel-heading">
+    <div class="wrap split">
+      <div class="cover"><a href="#leer-1" data-read aria-label="Leer el Acto I" aria-haspopup="dialog"><img src="assets/libro.webp" alt="Portada de To Hold Me, de Lumen" width="853" height="1280" loading="lazy"></a></div>
+      <div class="copy">
+        <div class="eyebrow">La novela · Lumen</div>
+        <h2 id="novel-heading">Acto I <em>De nuevo</em></h2>
+        <p>Hazel despierta entre pinos, al borde de un acantilado. No recuerda su nombre. Cuando intenta contestar a la voz que viene del bosque, las cadenas de su cuello se tensan.</p>
+        <p>Alguien ha acompañado a Hazel durante años. Conoce sus recuerdos y está decidido a elegir cuáles devolverle.</p>
+        <div class="actions"><a href="#leer-1" data-read aria-haspopup="dialog" class="btn primary"><svg><use href="#book"/></svg><span>Leer el Acto I</span></a>
+        <span class="private"><svg><use href="#lock"/></svg>Con contraseña</span></div>
+        <details><summary>Nota de contenido</summary><p>La obra aborda el suicidio, el duelo y la salud mental. Incluye escenas de angustia, violencia y terror psicológico.</p></details>
+      </div>
+    </div>
+  </section>
+  <section id="videojuego" class="block" aria-labelledby="game-heading">
+    <div class="wrap split">
+      <div class="copy">
+        <div class="eyebrow">El videojuego</div>
+        <h2 id="game-heading">Sigue el <em>canto</em></h2>
+        <p>Explora el bosque a través de los ojos de Hazel en esta aventura de rol y novela visual. Combina objetos, resuelve acertijos y cuida tu cordura para llegar hasta el cuervo.</p>
+        <p>En el modo Simple puedes volver a intentarlo. En Extremo, solo tienes una vida.</p>
+        <button class="btn primary" data-download aria-haspopup="dialog"><svg><use href="#download"/></svg>Descargar la demo</button>
+        <div class="platforms">Windows y Android · Beta 0.1.60 · Con contraseña</div>
+      </div>
+      <button class="still" aria-label="Ampliar captura del despertar" aria-haspopup="dialog">
+        <img src="assets/despertar.webp" width="1280" height="720" alt="Rue arrodillada en el claro de las cadenas" loading="lazy">
+        <span><svg><use href="#expand"/></svg></span>
+      </button>
+    </div>
+  </section>
+  <section class="block" id="galeria" aria-labelledby="gallery-heading">
+    <div class="wrap">
+      <div class="eyebrow">El mundo de To Hold Me</div>
+      <h2 id="gallery-heading">Galería</h2>
+      <div class="grid"></div>
+    </div>
+  </section>
+</main>
+<footer id="foot">
+  <a class="brand" href="#inicio"><img src="assets/mariposa.svg" alt="">To Hold Me</a>
+  <small>© Lumen · Novela y videojuego</small>
+  <a href="#inicio">Volver al inicio <svg><use href="#up"/></svg></a>
+</footer>
+
+<dialog id="access" class="sheet" aria-labelledby="access-title" aria-describedby="access-details">
+  <button type="button" class="icon close" aria-label="Cerrar" data-dismiss><svg><use href="#close"/></svg></button>
+  <img class="ornament" src="assets/mariposa.svg" width="50" alt="">
+  <div class="eyebrow">Lectura privada</div>
+  <h2 id="access-title">Acto I <em>De nuevo</em></h2>
+  <p id="access-details">Introduce la contraseña que recibiste para leer la novela.</p>
+  <form id="gate" autocomplete="off">
+    <label for="pass">Contraseña</label>
+    <div class="field">
+      <input id="pass" type="password" autocapitalize="off" spellcheck="false" autocomplete="off" autocorrect="off" required maxlength="256" autofocus>
+      <button id="show" type="button" class="icon" aria-label="Mostrar contraseña" aria-pressed="false"><svg><use href="#eye"/></svg></button>
+    </div>
+    <div id="feedback" role="status"></div>
+    <button type="submit" class="btn primary"><svg><use href="#book"/></svg><span>Abrir el libro</span></button>
+  </form>
+</dialog>
+<dialog id="downloads" class="sheet" aria-labelledby="downloads-title">
+  <button type="button" class="icon close" aria-label="Cerrar" data-dismiss><svg><use href="#close"/></svg></button>
+  <img class="ornament" src="assets/mariposa.svg" width="50" alt="">
+  <div class="eyebrow">Acto I · Beta 0.1.60</div>
+  <h2 id="downloads-title">Descargar <em>demo</em></h2>
+  <div id="game-locked">
+    <p id="game-intro">Usa la contraseña de la demo. Es distinta de la que abre la novela.</p>
+    <form id="game-gate" autocomplete="off">
+      <label for="game-pass">Contraseña del juego</label>
+      <div class="field">
+        <input id="game-pass" type="password" autocapitalize="off" spellcheck="false" autocomplete="off" autocorrect="off" required maxlength="256" autofocus aria-describedby="game-feedback">
+        <button id="game-show" type="button" class="icon" aria-label="Mostrar contraseña" aria-pressed="false"><svg><use href="#eye"/></svg></button>
+      </div>
+      <div id="game-feedback" role="status"></div>
+      <button type="submit" class="btn primary"><svg><use href="#lock"/></svg><span>Acceder a la demo</span></button>
+    </form>
+  </div>
+  <div id="platform-picker" hidden>
+    <p>Elige dónde vas a jugar.</p>
+    <div class="files">
+      <button type="button" data-platform="windows"><svg><use href="#windows"/></svg><span>Windows <small>64 bits · ZIP · 175,2 MB</small></span><svg><use href="#download"/></svg></button>
+      <button type="button" data-platform="android"><svg><use href="#android"/></svg><span>Android <small>7.0 o posterior · APK · 190,4 MB</small></span><svg><use href="#download"/></svg></button>
+    </div>
+    <div hidden id="preview-folder">
+      <input type="file" webkitdirectory multiple hidden id="folder-input">
+      <p>Vista local · Al elegir una plataforma, selecciona la carpeta <b>demo</b> que está junto a index.html. Los archivos se leen en tu dispositivo.</p>
+    </div>
+  </div>
+  <div id="assembling" hidden>
+    <p id="working" role="status"></p>
+    <progress id="amount" max="100" value="0" aria-label="Preparación del juego"></progress>
+    <button type="button" id="cancel-demo" class="btn">Cancelar</button>
+  </div>
+  <div id="game-ready" hidden>
+    <p id="ready-info"></p>
+    <a class="btn primary" id="save-demo" download><svg><use href="#download"/></svg><span>Guardar archivo</span></a>
+    <button type="button" id="back-to-platforms">Elegir otra plataforma</button>
+  </div>
+  <p id="download-note" role="alert"></p>
+</dialog>
+<dialog id="gallery-box" aria-label="Galería ampliada">
+  <button class="icon close" aria-label="Cerrar galería" data-dismiss><svg><use href="#close"/></svg></button>
+  <button class="icon left" aria-label="Imagen anterior"><svg><use href="#next"/></svg></button>
+  <figure><img alt=""><figcaption aria-live="polite"></figcaption></figure>
+  <button class="icon right" aria-label="Imagen siguiente"><svg><use href="#next"/></svg></button>
+</dialog>
+<noscript>Activa JavaScript para abrir el lector, la galería y las descargas.</noscript>
+</body>
+</html>
